@@ -37,8 +37,8 @@ export function createApp() {
   app.use('/api/auth', limiter(15 * 60 * 1000, 20));
 
   // API dokümantasyonu: Swagger UI + ham OpenAPI spec
-  app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(openApiDocument));
-  app.get('/api/docs.json', (_req, res) => {
+  app.use('/', swaggerUi.serve, swaggerUi.setup(openApiDocument));
+  app.get('/', (_req, res) => {
     res.json(openApiDocument);
   });
 

@@ -31,7 +31,7 @@ export const openApiDocument = {
       'Double-booking is prevented at the database level with a PostgreSQL ' +
       'EXCLUDE constraint; concurrent conflicting requests get `409 SLOT_TAKEN`.',
   },
-  servers: [{ url: 'http://localhost:3000', description: 'Local development' }],
+  servers: [{ url: 'rezervapi.polatturkdev.com', description: 'Production Server' }],
   tags: [
     { name: 'Auth', description: 'Registration, login, current user' },
     { name: 'Businesses', description: 'Businesses and their services' },
