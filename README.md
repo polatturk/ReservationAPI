@@ -4,6 +4,10 @@ A backend-focused appointment booking API for appointment-based businesses (barb
 
 **Stack:** Node.js · TypeScript · Express · Prisma · PostgreSQL · Zod · JWT · Vitest
 
+## 🌐 Production
+
+**Live API:** [https://rezervapi.polatturkdev.com](https://rezervapi.polatturkdev.com/)
+
 ## Why a database-level constraint? (the interesting part)
 
 Most booking systems check slot availability in application code:
