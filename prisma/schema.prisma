@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+enum AppointmentStatus {
+  BOOKED
+  CANCELLED
+  COMPLETED
+}
+
+model User {
+  id              Int       @id @default(autoincrement())
+  email           String    @unique
+  passwordHash    String
+  name            String
+  role            Role      @default(CUSTOMER)
+  ownedBusinesses Business[] @relation("BusinessOwner")
+  appointments    Appointment[]
+  createdAt       DateTime  @default(now())
+}
+
+model Business {
+  id           Int           @id @default(autoincrement())
+  name         String
+  ownerId      Int
+  owner        User          @relation("BusinessOwner", fields: [ownerId], references: [id])
+  openHour     Int           @default(9)
+  closeHour    Int           @default(17)
+  services     Service[]
+  appointments Appointment[]
+  createdAt    DateTime      @default(now())
+}
+
+model Service {
+  id              Int           @id @default(autoincrement())
+  businessId      Int
+  business        Business      @relation(fields: [businessId], references: [id])
+  name            String
+  durationMinutes Int
+  priceCents      Int
+  appointments    Appointment[]
+}
+
+model Appointment {
+  id         Int               @id @default(autoincrement())
+  businessId Int
+  business   Business          @relation(fields: [businessId], references: [id])
+  serviceId  Int
+  service    Service           @relation(fields: [serviceId], references: [id])
+  customerId Int
+  customer   User              @relation(fields: [customerId], references: [id])
+  startsAt   DateTime          @db.Timestamptz(3)
+  endsAt     DateTime          @db.Timestamptz(3)
+  status     AppointmentStatus @default(BOOKED)
+  createdAt  DateTime          @default(now())
+
+  @@index([businessId, startsAt])
+}
